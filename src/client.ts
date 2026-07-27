@@ -211,10 +211,6 @@ export class MoneyhubClient {
     this.tax = new TaxService(config);
     this.transactions = new TransactionsService(config);
     this.users = new UsersService(config);
-    this.webhooks = new WebhooksService(
-      config.identityUrl,
-      config.fetch,
-      sharedJwksCache,
-    );
+    this.webhooks = new WebhooksService(config.identityUrl, config.fetch, sharedJwksCache);
   }
 }
