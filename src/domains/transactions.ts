@@ -84,10 +84,7 @@ export class TransactionsService extends BaseService {
    * Creates multiple manual transactions in a single API call, for
    * batch-importing data into a manual account.
    */
-  async createMany(
-    token: string,
-    transactions: Record<string, unknown>[],
-  ): Promise<Transaction[]> {
+  async createMany(token: string, transactions: Record<string, unknown>[]): Promise<Transaction[]> {
     const response = await this.request({
       method: "POST",
       path: "/transactions",
