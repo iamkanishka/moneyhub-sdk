@@ -26,7 +26,11 @@ export class NotificationThresholdsService extends BaseService {
   }
 
   /** Adds a notification threshold to an account. `attrs` typically includes the threshold `amount` and `direction` (e.g. below/above). */
-  async create(token: string, accountId: string, attrs: Record<string, unknown>): Promise<Threshold> {
+  async create(
+    token: string,
+    accountId: string,
+    attrs: Record<string, unknown>,
+  ): Promise<Threshold> {
     const response = await this.request({
       method: "POST",
       path: `/accounts/${accountId}/notification-thresholds`,
