@@ -108,7 +108,11 @@ export class AccountsService extends BaseService {
    *
    * See https://docs.moneyhubenterprise.com/docs/historical-balances.
    */
-  async balances(token: string, accountId: string, options: BalancesOptions = {}): Promise<Balance[]> {
+  async balances(
+    token: string,
+    accountId: string,
+    options: BalancesOptions = {},
+  ): Promise<Balance[]> {
     const response = await this.request({
       method: "GET",
       path: `/accounts/${accountId}/balances`,
