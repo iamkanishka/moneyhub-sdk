@@ -160,7 +160,9 @@ describe("createConfig", () => {
 // ─── HttpClient ────────────────────────────────────────────────────────────
 
 describe("HttpClient", () => {
-  function makeFetch(responses: Array<{ status: number; body?: unknown; headers?: Record<string, string> }>) {
+  function makeFetch(
+    responses: Array<{ status: number; body?: unknown; headers?: Record<string, string> }>,
+  ) {
     let call = 0;
     const fn = vi.fn(async () => {
       const res = responses[call % responses.length];
@@ -187,7 +189,11 @@ describe("HttpClient", () => {
   it("returns decoded response for 200", async () => {
     const fetcher = makeFetch([{ status: 200, body: { data: [{ id: "a1" }] } }]);
     const client = new HttpClient(makeConfig(fetcher));
-    const res = await client.request({ method: "GET", baseUrl: "https://api.example.com", path: "/accounts" });
+    const res = await client.request({
+      method: "GET",
+      baseUrl: "https://api.example.com",
+      path: "/accounts",
+    });
     expect(res.statusCode).toBe(200);
     expect(res.decodeJson()).toEqual({ data: [{ id: "a1" }] });
   });
@@ -207,17 +213,17 @@ describe("HttpClient", () => {
       { status: 200, body: { ok: true } },
     ]);
     const client = new HttpClient(makeConfig(fetcher));
-    const res = await client.request({ method: "GET", baseUrl: "https://api.example.com", path: "/flaky" });
+    const res = await client.request({
+      method: "GET",
+      baseUrl: "https://api.example.com",
+      path: "/flaky",
+    });
     expect(res.statusCode).toBe(200);
     expect(fetcher).toHaveBeenCalledTimes(3);
   });
 
   it("throws after exhausting retries on persistent 503", async () => {
-    const fetcher = makeFetch([
-      { status: 503 },
-      { status: 503 },
-      { status: 503 },
-    ]);
+    const fetcher = makeFetch([{ status: 503 }, { status: 503 }, { status: 503 }]);
     const client = new HttpClient(makeConfig(fetcher));
     await expect(
       client.request({ method: "GET", baseUrl: "https://api.example.com", path: "/broken" }),
@@ -378,13 +384,14 @@ describe("WebhooksService", () => {
     expect(event.id).toBe("newTransactions");
     expect(event.userId).toBe("user-1");
     expect(event.connectionId).toBe("conn-1");
-    expect((event.payload as { transactionIds: string[] }).transactionIds).toEqual(["tx-a", "tx-b"]);
+    expect((event.payload as { transactionIds: string[] }).transactionIds).toEqual([
+      "tx-a",
+      "tx-b",
+    ]);
   });
 
   it("parses plain JSON from Buffer/Uint8Array", async () => {
-    const body = new TextEncoder().encode(
-      JSON.stringify({ id: "paymentCompleted", userId: "u2" }),
-    );
+    const body = new TextEncoder().encode(JSON.stringify({ id: "paymentCompleted", userId: "u2" }));
     const verifier = makeVerifier();
     const event = await verifier.parse(body);
     expect(event.id).toBe("paymentCompleted");
