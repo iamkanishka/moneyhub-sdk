@@ -78,7 +78,8 @@ function pemToDer(pem: string): Uint8Array {
     throw newJwtError("could not decode PEM block");
   }
 
-  const binary = typeof atob === "function" ? atob(base64) : Buffer.from(base64, "base64").toString("binary");
+  const binary =
+    typeof atob === "function" ? atob(base64) : Buffer.from(base64, "base64").toString("binary");
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) {
     bytes[i] = binary.charCodeAt(i);
