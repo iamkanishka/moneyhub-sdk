@@ -147,7 +147,11 @@ function eventFromMap(raw: Record<string, unknown>): WebhookEvent {
   if (typeof raw["userId"] === "string") event.userId = raw["userId"];
   if (typeof raw["connectionId"] === "string") event.connectionId = raw["connectionId"];
 
-  if (typeof raw["payload"] === "object" && raw["payload"] !== null && !Array.isArray(raw["payload"])) {
+  if (
+    typeof raw["payload"] === "object" &&
+    raw["payload"] !== null &&
+    !Array.isArray(raw["payload"])
+  ) {
     event.payload = raw["payload"] as Record<string, unknown>;
   } else {
     const payload: Record<string, unknown> = {};
