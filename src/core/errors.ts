@@ -175,8 +175,7 @@ function extractRetryAfter(
 ): number | undefined {
   if (!headers) return undefined;
 
-  const raw =
-    headers instanceof Headers ? headers.get("Retry-After") : headers["Retry-After"];
+  const raw = headers instanceof Headers ? headers.get("Retry-After") : headers["Retry-After"];
   if (!raw) return undefined;
 
   const seconds = Number.parseInt(raw, 10);
