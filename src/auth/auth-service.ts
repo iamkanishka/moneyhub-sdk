@@ -177,7 +177,12 @@ export class AuthService {
 
   /** Verifies `idToken`'s signature against this service's JWKS cache and checks `aud`/`exp`. */
   async verifyIdToken(idToken: string): Promise<VerifiedClaims> {
-    return verifyIdToken(this.jwksCacheInstance, this.config.identityUrl, this.config.clientId, idToken);
+    return verifyIdToken(
+      this.jwksCacheInstance,
+      this.config.identityUrl,
+      this.config.clientId,
+      idToken,
+    );
   }
 
   private buildAuthParams(options: AuthorisationUrlOptions): URLSearchParams {
@@ -244,10 +249,7 @@ export class AuthService {
 
       const body = new URLSearchParams(params);
       body.set("client_id", this.config.clientId);
-      body.set(
-        "client_assertion_type",
-        "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
-      );
+      body.set("client_assertion_type", "urn:ietf:params:oauth:client-assertion-type:jwt-bearer");
       body.set("client_assertion", assertion);
 
       return { ...base, formBody: body };
