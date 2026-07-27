@@ -13,7 +13,10 @@ export interface ConsentHistoryOptions {
  */
 export class ConsentHistoryService extends BaseService {
   /** Lists consent history events for the user identified by `token`. */
-  async list(token: string, options: ConsentHistoryOptions = {}): Promise<Record<string, unknown>[]> {
+  async list(
+    token: string,
+    options: ConsentHistoryOptions = {},
+  ): Promise<Record<string, unknown>[]> {
     const response = await this.request({
       method: "GET",
       path: "/consent-history",
