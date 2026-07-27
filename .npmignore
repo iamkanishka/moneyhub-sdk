@@ -1,0 +1,21 @@
+# Source
+src/
+test/
+
+# Tooling config
+tsconfig*.json
+tsup.config.ts
+vitest.config.ts
+eslint.config.js
+.prettierrc
+.prettierignore
+
+# CI / Git
+.git/
+.github/
+.gitignore
+
+# Runtime artefacts
+node_modules/
+coverage/
+*.tsbuildinfo
