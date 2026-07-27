@@ -1,0 +1,84 @@
+{
+  "name": "moneyhub-sdk",
+  "version": "1.0.0",
+  "description": "Production-grade TypeScript SDK for the Moneyhub Open Finance API: account aggregation (AIS), payments (PIS), OpenID Connect authentication, and webhook verification.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "keywords": [
+    "moneyhub",
+    "open-banking",
+    "open-finance",
+    "fintech",
+    "ais",
+    "pis",
+    "oidc",
+    "oauth2",
+    "typescript",
+    "sdk"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iamkanishka/moneyhub-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/iamkanishka/moneyhub-sdk/issues"
+  },
+  "homepage": "https://github.com/iamkanishka/moneyhub-sdk#readme",
+  "author": "Kanishka",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "packageManager": "npm@10.9.7",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "clean": "rimraf dist coverage .tsbuildinfo",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run clean && npm run typecheck && npm run lint && npm run build"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.10",
+    "@types/node": "^22.20.1",
+    "@typescript-eslint/eslint-plugin": "^8.18.1",
+    "@typescript-eslint/parser": "^8.18.1",
+    "@vitest/coverage-v8": "^2.1.8",
+    "eslint": "^9.17.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.31.0",
+    "msw": "^2.7.0",
+    "prettier": "^3.4.2",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
