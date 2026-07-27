@@ -75,8 +75,7 @@ export class AffordabilityService extends BaseService {
    */
   async await_(token: string, reportId: string, options: AwaitOptions = {}): Promise<Report> {
     const maxAttempts = options.maxAttempts && options.maxAttempts > 0 ? options.maxAttempts : 30;
-    const intervalMs =
-      options.intervalMs && options.intervalMs > 0 ? options.intervalMs : 2000;
+    const intervalMs = options.intervalMs && options.intervalMs > 0 ? options.intervalMs : 2000;
 
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
       const report = await this.get(token, reportId);
