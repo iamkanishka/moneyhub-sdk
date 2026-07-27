@@ -51,7 +51,11 @@ export class SavingsGoalsService extends BaseService {
   }
 
   /** Updates a savings goal's attributes (e.g. target amount, name, accounts). */
-  async update(token: string, goalId: string, attrs: Record<string, unknown>): Promise<SavingsGoal> {
+  async update(
+    token: string,
+    goalId: string,
+    attrs: Record<string, unknown>,
+  ): Promise<SavingsGoal> {
     const response = await this.request({
       method: "PATCH",
       path: `/savings-goals/${goalId}`,
